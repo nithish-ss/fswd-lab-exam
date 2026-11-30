@@ -1,0 +1,29 @@
+{% extends 'books/base.html' %}
+{% block title %}{% if mode == 'edit' %}Edit listing{% else %}List a book{% endif %}{% endblock %}
+{% block content %}
+<div class="form-card card pad">
+  <p class="eyebrow">{% if mode == 'edit' %}Update listing{% else %}New listing{% endif %}</p>
+  <h1>{% if mode == 'edit' %}Edit “{{ book.title }}”{% else %}List a book{% endif %}</h1>
+  <form method="post" enctype="multipart/form-data" data-validate>
+    {% csrf_token %}
+    {% include 'books/partials/form_errors.html' %}
+    {% include 'books/partials/field.html' with field=form.title %}
+    {% include 'books/partials/field.html' with field=form.author %}
+    <div class="two-col">
+      {% include 'books/partials/field.html' with field=form.isbn %}
+      {% include 'books/partials/field.html' with field=form.availability_status %}
+    </div>
+    <div class="two-col">
+      {% include 'books/partials/field.html' with field=form.edition %}
+      {% include 'books/partials/field.html' with field=form.copy_count %}
+    </div>
+    {% include 'books/partials/field.html' with field=form.description %}
+    {% include 'books/partials/field.html' with field=form.cover %}
+    <img id="image-preview" class="image-preview" alt="Selected cover preview" hidden>
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">{% if mode == 'edit' %}Save changes{% else %}List this book{% endif %}</button>
+      <a class="btn btn-outline" href="{% if mode == 'edit' %}{% url 'books:book_detail' book.pk %}{% else %}{% url 'books:book_list' %}{% endif %}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

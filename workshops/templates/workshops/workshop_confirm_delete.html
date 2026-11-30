@@ -1,0 +1,16 @@
+{% extends 'workshops/base.html' %}
+{% block title %}Delete workshop{% endblock %}
+{% block content %}
+<div class="form-card card pad narrow">
+  <p class="eyebrow eyebrow-danger">Please confirm</p>
+  <h1>Delete this workshop?</h1>
+  <p>You are about to permanently delete <strong>{{ workshop.title }}</strong> ({{ workshop.session_date|date:"j M Y" }}). This cannot be undone.</p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="actions">
+      <button type="submit" class="btn btn-danger">Yes, delete it</button>
+      <a class="btn btn-ghost-dark" href="{% url 'workshops:workshop_detail' workshop.pk %}">No, keep it</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

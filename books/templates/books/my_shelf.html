@@ -1,0 +1,41 @@
+{% extends 'books/base.html' %}
+{% block title %}My shelf{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><p class="eyebrow">Your corner</p><h1>My shelf</h1></div>
+  <a class="btn btn-primary" href="{% url 'books:book_create' %}">+ List a book</a>
+</div>
+
+<h2>Books I have listed</h2>
+{% if my_books %}
+  <div class="grid">{% for b in my_books %}{% include 'books/partials/book_card.html' %}{% endfor %}</div>
+{% else %}
+  <div class="empty"><h3>Your shelf is empty</h3><p>Books you list will appear here.</p><a class="btn btn-primary" href="{% url 'books:book_create' %}">List a book</a></div>
+{% endif %}
+
+<section class="section">
+  <h2>Requests I received</h2>
+  {% if received %}
+    <div class="inquiry-list">
+      {% for i in received %}
+        <div class="card pad inquiry">
+          <div class="inquiry-head"><strong>{{ i.requester_name }}</strong> wants <a href="{% url 'books:book_detail' i.book.pk %}">{{ i.book.title }}</a><span class="muted small"> · {{ i.created_at|date:"j M Y" }}</span></div>
+          <p class="small"><a href="mailto:{{ i.email }}">{{ i.email }}</a></p>
+          <p>{{ i.message|linebreaksbr }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}<div class="empty small-empty"><p>No requests yet.</p></div>{% endif %}
+</section>
+
+<section class="section">
+  <h2>Requests I sent</h2>
+  {% if sent %}
+    <div class="inquiry-list">
+      {% for i in sent %}
+        <div class="card pad inquiry"><div class="inquiry-head">For <a href="{% url 'books:book_detail' i.book.pk %}">{{ i.book.title }}</a><span class="muted small"> · {{ i.created_at|date:"j M Y" }}</span></div><p>{{ i.message|linebreaksbr }}</p></div>
+      {% endfor %}
+    </div>
+  {% else %}<div class="empty small-empty"><p>You have not asked to borrow anything yet.</p></div>{% endif %}
+</section>
+{% endblock %}

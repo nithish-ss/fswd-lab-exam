@@ -1,0 +1,23 @@
+<article class="card workshop-card">
+  <div class="datechip" aria-hidden="true">
+    <span>{{ w.session_date|date:"M"|upper }}</span>
+    <strong>{{ w.session_date|date:"d" }}</strong>
+    <em>{{ w.session_date|date:"Y" }}</em>
+  </div>
+  <div class="card-body">
+    <div class="badges">
+      {% if w.is_upcoming %}<span class="badge badge-upcoming">Upcoming</span>{% else %}<span class="badge badge-past">Completed</span>{% endif %}
+      <span class="badge badge-{{ w.level }}">{{ w.get_level_display }}</span>
+    </div>
+    <h3><a href="{% url 'workshops:workshop_detail' w.pk %}">{{ w.title }}</a></h3>
+    <dl class="meta">
+      <div><dt>Speaker</dt><dd>{{ w.speaker_name }}</dd></div>
+      <div><dt>When</dt><dd>{{ w.session_date|date:"D, j M · g:i A" }}</dd></div>
+      <div><dt>Venue</dt><dd>{{ w.venue }}</dd></div>
+    </dl>
+    <div class="card-foot">
+      <span class="seats">{{ w.seat_limit }} seats · {{ w.duration_minutes }} min</span>
+      <a class="link-arrow" href="{% url 'workshops:workshop_detail' w.pk %}">View details &rarr;</a>
+    </div>
+  </div>
+</article>

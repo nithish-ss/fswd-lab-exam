@@ -1,0 +1,33 @@
+{% extends 'books/base.html' %}
+{% block title %}Browse books{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">The catalogue</p>
+    <h1>Browse books</h1>
+    <p class="muted">{{ total }} listing{{ total|pluralize }} found</p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'books:book_create' %}">+ List a book</a>
+</div>
+
+<form method="get" class="filter-bar">
+  <input type="search" name="q" value="{{ query }}" placeholder="Search title, author or ISBN" aria-label="Search books">
+  <select name="status" aria-label="Filter by availability">
+    <option value="">Any availability</option>
+    {% for value, label in status_choices %}<option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-primary" type="submit">Filter</button>
+  {% if query or status %}<a class="btn btn-outline" href="{% url 'books:book_list' %}">Clear</a>{% endif %}
+</form>
+
+{% if page_obj.object_list %}
+  <div class="grid">{% for b in page_obj.object_list %}{% include 'books/partials/book_card.html' %}{% endfor %}</div>
+  {% include 'books/partials/pagination.html' %}
+{% else %}
+  <div class="empty">
+    <h3>{% if query or status %}Nothing matches your search{% else %}No books have been listed yet{% endif %}</h3>
+    <p>{% if query or status %}Try different words or clear the filters.{% else %}Be the first to share a book.{% endif %}</p>
+    <a class="btn btn-primary" href="{% url 'books:book_create' %}">List a book</a>
+  </div>
+{% endif %}
+{% endblock %}

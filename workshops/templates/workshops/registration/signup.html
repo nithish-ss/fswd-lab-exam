@@ -1,0 +1,28 @@
+{% extends 'workshops/base.html' %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-aside">
+    <p class="eyebrow">Join the portal</p>
+    <h2>Propose, organise and attend.</h2>
+    <p>One account lets you submit proposals, list workshops and keep a profile photo.</p>
+  </div>
+  <div class="form-card card pad">
+    <h1>Create your account</h1>
+    <form method="post" enctype="multipart/form-data" data-validate>
+      {% csrf_token %}
+      {% include 'workshops/partials/form_errors.html' %}
+      {% include 'workshops/partials/field.html' with field=form.username %}
+      {% include 'workshops/partials/field.html' with field=form.email %}
+      <div class="two-col">
+        {% include 'workshops/partials/field.html' with field=form.password1 %}
+        {% include 'workshops/partials/field.html' with field=form.password2 %}
+      </div>
+      {% include 'workshops/partials/field.html' with field=form.photo %}
+      <img id="image-preview" class="image-preview" alt="Selected photo preview" hidden>
+      <button type="submit" class="btn btn-primary btn-block">Sign up</button>
+    </form>
+    <p class="muted center">Already registered? <a href="{% url 'workshops:login' %}">Log in</a></p>
+  </div>
+</div>
+{% endblock %}

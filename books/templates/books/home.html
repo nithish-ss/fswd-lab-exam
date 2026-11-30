@@ -1,0 +1,45 @@
+{% extends 'books/base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Postgraduate housing · peer-to-peer</p>
+    <h1>Every shelf has a <em>second reader</em>.</h1>
+    <p class="lead">List the textbooks and exam guides you have finished with, and borrow the ones you need from your neighbours. No fees, no fuss &mdash; just a better-used library.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{% url 'books:book_list' %}">Browse books</a>
+      <a class="btn btn-outline" href="{% url 'books:book_create' %}">List a book</a>
+    </div>
+    <ul class="hero-stats">
+      <li><strong>{{ total_books }}</strong> books listed</li>
+      <li><strong>{{ available_books }}</strong> available now</li>
+    </ul>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <span style="--h:210px;--c:#5d7a5f"></span><span style="--h:250px;--c:#8a6a45"></span><span style="--h:190px;--c:#a9bba2"></span>
+    <span style="--h:235px;--c:#3d5a48"></span><span style="--h:205px;--c:#c9a67a"></span><span style="--h:260px;--c:#6f8f72"></span>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div><p class="eyebrow">Fresh on the shelf</p><h2>Recently listed</h2></div>
+    <a class="link-arrow" href="{% url 'books:book_list' %}">All books &rarr;</a>
+  </div>
+  {% if recent_books %}
+    <div class="grid">{% for b in recent_books %}{% include 'books/partials/book_card.html' %}{% endfor %}</div>
+  {% else %}
+    <div class="empty">
+      <h3>The shelves are empty</h3>
+      <p>Nobody has listed a book yet. Start the exchange with the first one.</p>
+      <a class="btn btn-primary" href="{% url 'books:book_create' %}">List a book</a>
+    </div>
+  {% endif %}
+</section>
+
+<section class="steps">
+  <div><span>1</span><h3>List</h3><p>Add a book with its ISBN, edition and number of copies.</p></div>
+  <div><span>2</span><h3>Ask</h3><p>Send the owner a short borrowing request.</p></div>
+  <div><span>3</span><h3>Swap</h3><p>Agree a hand-over spot and update the book's status.</p></div>
+</section>
+{% endblock %}

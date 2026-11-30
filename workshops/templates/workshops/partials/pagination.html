@@ -1,0 +1,26 @@
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="pagination" aria-label="Pagination">
+  {% if page_obj.has_previous %}
+    <a class="page-link" href="?{% if qs %}{{ qs }}&amp;{% endif %}page={{ page_obj.previous_page_number }}" rel="prev">&laquo; Previous</a>
+  {% else %}
+    <span class="page-link disabled">&laquo; Previous</span>
+  {% endif %}
+
+  {% for n in page_range %}
+    {% if n == page_obj.paginator.ELLIPSIS %}
+      <span class="page-gap">&hellip;</span>
+    {% elif n == page_obj.number %}
+      <span class="page-link current" aria-current="page">{{ n }}</span>
+    {% else %}
+      <a class="page-link" href="?{% if qs %}{{ qs }}&amp;{% endif %}page={{ n }}">{{ n }}</a>
+    {% endif %}
+  {% endfor %}
+
+  {% if page_obj.has_next %}
+    <a class="page-link" href="?{% if qs %}{{ qs }}&amp;{% endif %}page={{ page_obj.next_page_number }}" rel="next">Next &raquo;</a>
+  {% else %}
+    <span class="page-link disabled">Next &raquo;</span>
+  {% endif %}
+</nav>
+<p class="page-indicator">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }} · showing {{ page_obj.start_index }}&ndash;{{ page_obj.end_index }} of {{ page_obj.paginator.count }}</p>
+{% endif %}

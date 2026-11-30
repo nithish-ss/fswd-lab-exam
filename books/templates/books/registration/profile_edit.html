@@ -1,0 +1,27 @@
+{% extends 'books/base.html' %}
+{% block title %}Edit profile{% endblock %}
+{% block content %}
+<div class="form-card card pad narrow">
+  <h1>Edit profile</h1>
+  <div class="photo-row">
+    {% include 'books/partials/avatar.html' with person=user size='lg' %}
+    <p class="muted">Current avatar. Choose a new file below to replace it.</p>
+  </div>
+  <form method="post" enctype="multipart/form-data" data-validate>
+    {% csrf_token %}
+    {% include 'books/partials/field.html' with field=profile_form.avatar %}
+    <img id="image-preview" class="image-preview" alt="New avatar preview" hidden>
+    <div class="two-col">
+      {% include 'books/partials/field.html' with field=user_form.first_name %}
+      {% include 'books/partials/field.html' with field=user_form.last_name %}
+    </div>
+    {% include 'books/partials/field.html' with field=user_form.email %}
+    {% include 'books/partials/field.html' with field=profile_form.residence %}
+    {% include 'books/partials/field.html' with field=profile_form.bio %}
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">Save profile</button>
+      <a class="btn btn-outline" href="{% url 'books:profile' %}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

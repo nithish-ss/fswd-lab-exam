@@ -1,0 +1,57 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FSWD Practical Examination · Django Full-Stack Web Development</title>
+  <link rel="stylesheet" href="{% static 'site/landing.css' %}">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hub">
+      <p class="eyebrow">PG Computer Science · Full-Stack Web Development</p>
+      <h1>Django Practical Examination</h1>
+      <p class="lead">Two applications, one deployment. Both share the same Django accounts and the same admin site; each has its own pages, templates and styling.</p>
+    </header>
+
+    <div class="choices">
+      <section class="choice q1">
+        <span class="tag">Question 1</span>
+        <h2>Campus Event &amp; Workshop Portal</h2>
+        <p>Workshop catalogue, proposals, signup with profile photo.</p>
+        <ul>
+          <li>Workshop CRUD &amp; paginated catalogue</li>
+          <li>Validated proposal form</li>
+          <li>Profile photo upload (JPG / PNG / WEBP, 2&nbsp;MB)</li>
+        </ul>
+        <span class="stat">{{ workshop_count }} workshop{{ workshop_count|pluralize }} listed</span>
+        <div class="actions">
+          <a class="btn" href="{% url 'workshops:home' %}">Open portal</a>
+          <a class="btn alt" href="{% url 'workshops:workshop_list' %}">Workshop catalogue</a>
+        </div>
+      </section>
+
+      <section class="choice q2">
+        <span class="tag">Question 2</span>
+        <h2>Community Library &amp; Book Exchange Hub</h2>
+        <p>List, browse and borrow books between residents.</p>
+        <ul>
+          <li>Book CRUD, owner-only edit / delete</li>
+          <li>ISBN-10 / ISBN-13, edition and copy validation</li>
+          <li>Available / Reserved / Borrowed + borrowing form</li>
+        </ul>
+        <span class="stat">{{ book_count }} book{{ book_count|pluralize }} listed</span>
+        <div class="actions">
+          <a class="btn" href="{% url 'books:home' %}">Open exchange</a>
+          <a class="btn alt" href="{% url 'books:book_list' %}">Book catalogue</a>
+        </div>
+      </section>
+    </div>
+
+    <footer class="hub">
+      <a href="{% url 'admin:index' %}">Django admin</a> · one login works on both apps
+      {% if user.is_authenticated %}· signed in as <strong>{{ user.username }}</strong>{% endif %}
+    </footer>
+  </div>
+</body>
+</html>

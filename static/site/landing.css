@@ -1,0 +1,27 @@
+/* Styles for the hub landing page and the 404/500 pages only.
+   The two apps have their own stylesheets: workshops/css/style.css and books/css/style.css */
+:root { --ink:#1d2433; --muted:#5b6475; --bg:#f6f4ef; --card:#fff; --line:#e3ded2; --navy:#26307a; --green:#3d5a48; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+header.hub { text-align:center; margin-bottom:2rem; }
+header.hub p.eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:.78rem; color:var(--muted); margin:0 0 .4rem; }
+header.hub h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin:0 0 .5rem; }
+header.hub p.lead { color:var(--muted); max-width:620px; margin:0 auto; }
+.choices { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:1.25rem; }
+.choice { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.6rem; display:flex; flex-direction:column; gap:.6rem; box-shadow:0 1px 2px rgba(0,0,0,.04); }
+.choice .tag { font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.choice.q1 { border-top:6px solid var(--navy); } .choice.q1 .tag { color:var(--navy); }
+.choice.q2 { border-top:6px solid var(--green); } .choice.q2 .tag { color:var(--green); }
+.choice h2 { margin:.1rem 0 0; font-size:1.4rem; }
+.choice p { margin:0; color:var(--muted); }
+.choice ul { margin:.2rem 0 .6rem; padding-left:1.1rem; color:var(--muted); font-size:.93rem; }
+.stat { font-size:.9rem; color:var(--muted); }
+.btn { display:inline-block; text-decoration:none; font-weight:600; border-radius:10px; padding:.65rem 1.1rem; color:#fff; margin-right:.4rem; margin-top:.3rem; }
+.q1 .btn { background:var(--navy); } .q2 .btn { background:var(--green); }
+.btn.alt { background:transparent; border:1px solid currentColor; } .q1 .btn.alt { color:var(--navy); } .q2 .btn.alt { color:var(--green); }
+.actions { margin-top:auto; padding-top:.6rem; }
+footer.hub { text-align:center; margin-top:2rem; font-size:.9rem; color:var(--muted); }
+footer.hub a { color:var(--ink); }
+.err { text-align:center; padding:4rem 1rem; } .err h1 { font-size:4rem; margin:0; }
+@media (max-width:520px){ .wrap{padding:1.5rem 1rem 2rem;} }

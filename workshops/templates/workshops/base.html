@@ -1,0 +1,63 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Workshop Portal{% endblock %} · PG CS Workshop Portal</title>
+  <link rel="stylesheet" href="{% static 'workshops/css/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="{% url 'workshops:home' %}">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-text">Workshop Portal<small>PG Computer Science</small></span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+      <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></label>
+
+      <nav class="nav-links" aria-label="Main">
+        <a href="{% url 'workshops:home' %}" {% if request.resolver_match.url_name == 'home' %}class="active"{% endif %}>Home</a>
+        <a href="{% url 'workshops:workshop_list' %}" {% if request.resolver_match.url_name == 'workshop_list' %}class="active"{% endif %}>Workshops</a>
+        <a href="{% url 'workshops:proposal_create' %}" {% if request.resolver_match.url_name == 'proposal_create' %}class="active"{% endif %}>Submit a Proposal</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'workshops:workshop_create' %}">+ New Workshop</a>
+          <a class="nav-user" href="{% url 'workshops:profile' %}">
+            {% include 'workshops/partials/avatar.html' with person=user size='sm' %}
+            <span>{{ user.username }}</span>
+          </a>
+          <form method="post" action="{% url 'workshops:logout' %}" class="inline-form">
+            {% csrf_token %}
+            <button type="submit" class="nav-btn">Log out</button>
+          </form>
+        {% else %}
+          <a href="{% url 'workshops:login' %}">Log in</a>
+          <a href="{% url 'workshops:signup' %}" class="btn btn-gold btn-sm">Sign up</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  {% if messages %}
+  <div class="container messages" role="status">
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">{{ message }}<button type="button" class="alert-close" aria-label="Dismiss">&times;</button></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <main class="container main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; {% now "Y" %} Department of Computer Science · Workshop &amp; Speaker Portal</span>
+      <span><a href="{% url 'workshops:workshop_list' %}">Workshops</a> · <a href="{% url 'workshops:proposal_create' %}">Propose a session</a></span>
+      <span><a href="{% url 'landing' %}">Exam hub</a> · <a href="{% url 'books:home' %}">Book Exchange &rarr;</a></span>
+    </div>
+  </footer>
+  <script src="{% static 'workshops/js/app.js' %}"></script>
+</body>
+</html>

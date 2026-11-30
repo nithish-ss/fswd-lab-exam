@@ -1,0 +1,56 @@
+{% extends 'books/base.html' %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{% url 'books:book_list' %}">&larr; All books</a></p>
+<article class="detail">
+  <div class="detail-cover">
+    {% if book.cover %}
+      <img class="cover" src="{{ book.cover.url }}" alt="Cover of {{ book.title }}">
+    {% else %}
+      <div class="cover cover-fallback" style="--hue: {{ book.cover_hue }}"><span class="cover-title">{{ book.title }}</span><span class="cover-author">{{ book.author }}</span></div>
+    {% endif %}
+  </div>
+  <div class="detail-info">
+    <span class="status status-{{ book.availability_status }} status-lg"><i></i>{{ book.get_availability_status_display }}</span>
+    <h1>{{ book.title }}</h1>
+    <p class="author-lg">by {{ book.author }}</p>
+    <dl class="facts">
+      <dt>ISBN</dt><dd>{{ book.isbn }}</dd>
+      <dt>Edition</dt><dd>{{ book.edition }}</dd>
+      <dt>Copies</dt><dd>{{ book.copy_count }}</dd>
+      <dt>Owner</dt><dd>{% include 'books/partials/avatar.html' with person=book.owner size='xs' %} {{ book.owner.username }}</dd>
+      <dt>Listed</dt><dd>{{ book.created_at|date:"j F Y" }}</dd>
+    </dl>
+    {% if book.description %}<h3>About this book</h3><p class="prose">{{ book.description|linebreaksbr }}</p>{% endif %}
+
+    <div class="actions">
+      {% if book.owner_id != user.id %}
+        <a class="btn btn-primary" href="{% url 'books:book_inquire' book.pk %}">Request to borrow</a>
+      {% endif %}
+      {% if can_manage %}
+        <a class="btn btn-outline" href="{% url 'books:book_update' book.pk %}">Edit listing</a>
+        <a class="btn btn-danger" href="{% url 'books:book_delete' book.pk %}">Delete</a>
+      {% endif %}
+    </div>
+    {% if not user.is_authenticated %}<p class="small muted">You will be asked to log in before sending a request.</p>{% endif %}
+  </div>
+</article>
+
+{% if can_manage %}
+<section class="section">
+  <h2>Requests for this book</h2>
+  {% if inquiries %}
+    <div class="inquiry-list">
+      {% for i in inquiries %}
+        <div class="card pad inquiry">
+          <div class="inquiry-head"><strong>{{ i.requester_name }}</strong> · <a href="mailto:{{ i.email }}">{{ i.email }}</a><span class="muted small"> · {{ i.created_at|date:"j M Y, g:i A" }}</span></div>
+          <p>{{ i.message|linebreaksbr }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty small-empty"><p>No one has asked about this book yet.</p></div>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'books/base.html' %}
+{% block title %}Join{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-aside">
+    <p class="eyebrow">Join the exchange</p>
+    <h2>Lend one, borrow many.</h2>
+    <p>Create an account to list books, send borrowing requests and add an avatar.</p>
+  </div>
+  <div class="form-card card pad">
+    <h1>Create your account</h1>
+    <form method="post" enctype="multipart/form-data" data-validate>
+      {% csrf_token %}
+      {% include 'books/partials/form_errors.html' %}
+      {% include 'books/partials/field.html' with field=form.username %}
+      {% include 'books/partials/field.html' with field=form.email %}
+      <div class="two-col">
+        {% include 'books/partials/field.html' with field=form.password1 %}
+        {% include 'books/partials/field.html' with field=form.password2 %}
+      </div>
+      {% include 'books/partials/field.html' with field=form.avatar %}
+      <img id="image-preview" class="image-preview" alt="Selected avatar preview" hidden>
+      <button type="submit" class="btn btn-primary btn-block">Sign up</button>
+    </form>
+    <p class="muted center">Already a member? <a href="{% url 'books:login' %}">Log in</a></p>
+  </div>
+</div>
+{% endblock %}

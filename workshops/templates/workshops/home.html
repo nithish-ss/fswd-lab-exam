@@ -1,0 +1,50 @@
+{% extends 'workshops/base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Department of Computer Science</p>
+    <h1>Learn from the people <em>building</em> the field.</h1>
+    <p class="lead">Hands-on workshops, research colloquia and seminar series for postgraduate students. Browse what is coming up, reserve your place in the conversation, or propose a session of your own.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="{% url 'workshops:workshop_list' %}">Explore workshops</a>
+      <a class="btn btn-ghost" href="{% url 'workshops:proposal_create' %}">Submit a proposal</a>
+    </div>
+    <ul class="hero-stats">
+      <li><strong>{{ total_upcoming }}</strong> upcoming</li>
+      <li><strong>{{ total_workshops }}</strong> in the catalogue</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow eyebrow-dark">On the calendar</p>
+      <h2>Upcoming workshops</h2>
+    </div>
+    <a class="link-arrow" href="{% url 'workshops:workshop_list' %}">See the full catalogue &rarr;</a>
+  </div>
+
+  {% if upcoming %}
+    <div class="grid">
+      {% for w in upcoming %}{% include 'workshops/partials/workshop_card.html' %}{% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">
+      <h3>No upcoming workshops yet</h3>
+      <p>The calendar is empty right now. Be the first to suggest a session.</p>
+      <a class="btn btn-primary" href="{% url 'workshops:proposal_create' %}">Submit a proposal</a>
+    </div>
+  {% endif %}
+</section>
+
+{% if not user.is_authenticated %}
+<section class="cta">
+  <h2>Join the portal</h2>
+  <p>Create an account with a profile photo to propose sessions and manage your own workshop listings.</p>
+  <a class="btn btn-gold" href="{% url 'workshops:signup' %}">Create an account</a>
+  <a class="btn btn-ghost-dark" href="{% url 'workshops:login' %}">I already have one</a>
+</section>
+{% endif %}
+{% endblock %}

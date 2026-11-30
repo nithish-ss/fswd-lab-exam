@@ -1,0 +1,32 @@
+{% extends 'workshops/base.html' %}
+{% block title %}Submit a proposal{% endblock %}
+{% block content %}
+<div class="form-card card pad">
+  <p class="eyebrow eyebrow-dark">Share your expertise</p>
+  <h1>Submit a workshop proposal</h1>
+  <p class="muted">Coordinators review every proposal. Fields marked <span class="req">*</span> are required.</p>
+  <form method="post" data-validate>
+    {% csrf_token %}
+    {% include 'workshops/partials/form_errors.html' %}
+    {% include 'workshops/partials/field.html' with field=form.title %}
+    <div class="two-col">
+      {% include 'workshops/partials/field.html' with field=form.speaker_name %}
+      {% include 'workshops/partials/field.html' with field=form.contact_email %}
+    </div>
+    <div class="two-col">
+      {% include 'workshops/partials/field.html' with field=form.proposed_date %}
+      {% include 'workshops/partials/field.html' with field=form.venue %}
+    </div>
+    <div class="three-col">
+      {% include 'workshops/partials/field.html' with field=form.seat_limit %}
+      {% include 'workshops/partials/field.html' with field=form.duration_minutes %}
+      {% include 'workshops/partials/field.html' with field=form.level %}
+    </div>
+    {% include 'workshops/partials/field.html' with field=form.description %}
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">Submit proposal</button>
+      <a class="btn btn-ghost-dark" href="{% url 'workshops:home' %}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

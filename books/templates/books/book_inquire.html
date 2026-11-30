@@ -1,0 +1,26 @@
+{% extends 'books/base.html' %}
+{% block title %}Request {{ book.title }}{% endblock %}
+{% block content %}
+<div class="form-card card pad narrow">
+  <p class="eyebrow">Borrowing request</p>
+  <h1>Ask to borrow</h1>
+  <div class="mini-book">
+    <div class="cover cover-fallback mini" style="--hue: {{ book.cover_hue }}"><span class="cover-title">{{ book.title|truncatechars:30 }}</span></div>
+    <div>
+      <strong>{{ book.title }}</strong><br><span class="muted">{{ book.author }} · owner {{ book.owner.username }}</span><br>
+      <span class="status status-{{ book.availability_status }}"><i></i>{{ book.get_availability_status_display }}</span>
+    </div>
+  </div>
+  <form method="post" data-validate>
+    {% csrf_token %}
+    {% include 'books/partials/form_errors.html' %}
+    {% include 'books/partials/field.html' with field=form.requester_name %}
+    {% include 'books/partials/field.html' with field=form.email %}
+    {% include 'books/partials/field.html' with field=form.message %}
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">Send request</button>
+      <a class="btn btn-outline" href="{% url 'books:book_detail' book.pk %}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

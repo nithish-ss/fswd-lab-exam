@@ -1,0 +1,16 @@
+{% extends 'books/base.html' %}
+{% block title %}Delete listing{% endblock %}
+{% block content %}
+<div class="form-card card pad narrow">
+  <p class="eyebrow eyebrow-danger">Please confirm</p>
+  <h1>Remove this listing?</h1>
+  <p>You are about to permanently delete <strong>{{ book.title }}</strong> by {{ book.author }}, together with any borrowing requests sent for it. This cannot be undone.</p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="actions">
+      <button type="submit" class="btn btn-danger">Yes, delete it</button>
+      <a class="btn btn-outline" href="{% url 'books:book_detail' book.pk %}">No, keep it</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

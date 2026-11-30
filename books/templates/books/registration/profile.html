@@ -1,0 +1,23 @@
+{% extends 'books/base.html' %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+<section class="profile-card card pad">
+  {% include 'books/partials/avatar.html' with person=user size='xl' %}
+  <div class="profile-info">
+    <h1>{{ user.get_full_name|default:user.username }}</h1>
+    <p class="muted">@{{ user.username }}{% if user.is_staff %} · <span class="status status-available"><i></i>Staff</span>{% endif %}</p>
+    <p>{{ user.email }}</p>
+    {% if user.book_profile.residence %}<p><strong>Lives at:</strong> {{ user.book_profile.residence }}</p>{% endif %}
+    {% if user.book_profile.bio %}<p class="prose">{{ user.book_profile.bio }}</p>{% endif %}
+    <a class="btn btn-primary" href="{% url 'books:profile_edit' %}">Edit profile &amp; avatar</a>
+  </div>
+</section>
+<section class="section">
+  <div class="section-head"><h2>My listings</h2><a class="link-arrow" href="{% url 'books:my_shelf' %}">Open my shelf &rarr;</a></div>
+  {% if my_books %}
+    <div class="grid">{% for b in my_books %}{% include 'books/partials/book_card.html' %}{% endfor %}</div>
+  {% else %}
+    <div class="empty"><h3>No listings yet</h3><p>Books you list will show up here.</p><a class="btn btn-primary" href="{% url 'books:book_create' %}">List a book</a></div>
+  {% endif %}
+</section>
+{% endblock %}

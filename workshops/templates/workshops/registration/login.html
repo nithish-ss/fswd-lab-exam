@@ -1,0 +1,23 @@
+{% extends 'workshops/base.html' %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-aside">
+    <p class="eyebrow">Welcome back</p>
+    <h2>Pick up where you left off.</h2>
+    <p>Log in to manage your workshops and track your proposals.</p>
+  </div>
+  <div class="form-card card pad">
+    <h1>Log in</h1>
+    <form method="post" data-validate>
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      {% include 'workshops/partials/form_errors.html' %}
+      {% include 'workshops/partials/field.html' with field=form.username %}
+      {% include 'workshops/partials/field.html' with field=form.password %}
+      <button type="submit" class="btn btn-primary btn-block">Log in</button>
+    </form>
+    <p class="muted center">New here? <a href="{% url 'workshops:signup' %}">Create an account</a></p>
+  </div>
+</div>
+{% endblock %}

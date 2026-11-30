@@ -1,0 +1,1 @@
+{% if person.workshop_profile.photo %}<img class="avatar avatar-{{ size }}" src="{{ person.workshop_profile.photo.url }}" alt="{{ person.username }}'s profile photo">{% else %}<span class="avatar avatar-{{ size }} avatar-fallback" aria-hidden="true">{{ person.username|slice:":1"|upper }}</span>{% endif %}

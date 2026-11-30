@@ -1,0 +1,36 @@
+{% extends 'workshops/base.html' %}
+{% block title %}Workshops{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow eyebrow-dark">Catalogue</p>
+    <h1>All workshops</h1>
+    <p class="muted">{{ total }} session{{ total|pluralize }} found</p>
+  </div>
+  {% if user.is_authenticated %}<a class="btn btn-primary" href="{% url 'workshops:workshop_create' %}">+ New workshop</a>{% endif %}
+</div>
+
+<form method="get" class="filter-bar">
+  <input type="search" name="q" value="{{ query }}" placeholder="Search title, speaker or venue" aria-label="Search workshops">
+  <select name="when" aria-label="Filter by time">
+    <option value="all" {% if when == 'all' %}selected{% endif %}>All dates</option>
+    <option value="upcoming" {% if when == 'upcoming' %}selected{% endif %}>Upcoming</option>
+    <option value="past" {% if when == 'past' %}selected{% endif %}>Past</option>
+  </select>
+  <button class="btn btn-primary" type="submit">Filter</button>
+  {% if query or when != 'all' %}<a class="btn btn-ghost-dark" href="{% url 'workshops:workshop_list' %}">Clear</a>{% endif %}
+</form>
+
+{% if page_obj.object_list %}
+  <div class="grid">
+    {% for w in page_obj.object_list %}{% include 'workshops/partials/workshop_card.html' %}{% endfor %}
+  </div>
+  {% include 'workshops/partials/pagination.html' %}
+{% else %}
+  <div class="empty">
+    <h3>{% if query or when != 'all' %}No workshops match your filters{% else %}No workshops have been added yet{% endif %}</h3>
+    <p>{% if query or when != 'all' %}Try a different search term or clear the filters.{% else %}Check back soon, or propose the first session.{% endif %}</p>
+    <a class="btn btn-primary" href="{% url 'workshops:proposal_create' %}">Submit a proposal</a>
+  </div>
+{% endif %}
+{% endblock %}

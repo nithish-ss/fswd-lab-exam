@@ -1,0 +1,39 @@
+{% extends 'workshops/base.html' %}
+{% block title %}{{ workshop.title }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{% url 'workshops:workshop_list' %}">&larr; All workshops</a></p>
+<article class="detail">
+  <header class="detail-head">
+    <div class="badges">
+      {% if workshop.is_upcoming %}<span class="badge badge-upcoming">Upcoming</span>{% else %}<span class="badge badge-past">Completed</span>{% endif %}
+      <span class="badge badge-{{ workshop.level }}">{{ workshop.get_level_display }}</span>
+    </div>
+    <h1>{{ workshop.title }}</h1>
+    <p class="muted">with {{ workshop.speaker_name }}</p>
+  </header>
+
+  <div class="detail-grid">
+    <div class="detail-main card pad">
+      <h2>About this session</h2>
+      <p class="prose">{{ workshop.description|linebreaksbr }}</p>
+    </div>
+    <aside class="detail-side card pad">
+      <dl class="facts">
+        <dt>Date</dt><dd>{{ workshop.session_date|date:"l, j F Y" }}</dd>
+        <dt>Time</dt><dd>{{ workshop.session_date|date:"g:i A" }} &ndash; {{ workshop.end_time|date:"g:i A" }} ({{ workshop.duration_minutes }} min)</dd>
+        <dt>Venue</dt><dd>{{ workshop.venue }}</dd>
+        <dt>Seat limit</dt><dd>{{ workshop.seat_limit }} participants</dd>
+        <dt>Speaker</dt><dd>{{ workshop.speaker_name }}</dd>
+        <dt>Listed by</dt><dd>{% include 'workshops/partials/avatar.html' with person=workshop.created_by size='xs' %} {{ workshop.created_by.username }}</dd>
+        <dt>Added</dt><dd>{{ workshop.created_at|date:"j M Y" }}</dd>
+      </dl>
+      {% if can_manage %}
+      <div class="actions">
+        <a class="btn btn-primary" href="{% url 'workshops:workshop_update' workshop.pk %}">Edit</a>
+        <a class="btn btn-danger" href="{% url 'workshops:workshop_delete' workshop.pk %}">Delete</a>
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</article>
+{% endblock %}

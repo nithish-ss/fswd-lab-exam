@@ -1,0 +1,19 @@
+<article class="card book-card">
+  <a class="cover-link" href="{% url 'books:book_detail' b.pk %}" aria-label="{{ b.title }}">
+    {% if b.cover %}
+      <img class="cover" src="{{ b.cover.url }}" alt="Cover of {{ b.title }}" loading="lazy">
+    {% else %}
+      <div class="cover cover-fallback" style="--hue: {{ b.cover_hue }}">
+        <span class="cover-title">{{ b.title }}</span>
+        <span class="cover-author">{{ b.author }}</span>
+      </div>
+    {% endif %}
+  </a>
+  <div class="card-body">
+    <span class="status status-card status-{{ b.availability_status }}"><i></i>{{ b.get_availability_status_display }}</span>
+    <h3><a href="{% url 'books:book_detail' b.pk %}">{{ b.title }}</a></h3>
+    <p class="author">{{ b.author }}</p>
+    <p class="small muted">Edition {{ b.edition }} · {{ b.copy_count }} cop{{ b.copy_count|pluralize:"y,ies" }}</p>
+    <p class="small muted">Shared by {{ b.owner.username }}</p>
+  </div>
+</article>
