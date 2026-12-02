@@ -51,6 +51,25 @@ class PortalTests(TestCase):
         base.update(kw)
         return Workshop.objects.create(**base)
 
+    def test_non_staff_cannot_create_workshops(self):
+        self.client.login(username="alice", password="pw12345!x")
+
+        response = self.client.get(reverse("workshops:workshop_create"))
+        self.assertRedirects(
+            response,
+            reverse("workshops:proposal_create")
+        )
+
+        response = self.client.post(
+            reverse("workshops:workshop_create"),
+            workshop_data()
+        )
+        self.assertRedirects(
+            response,
+            reverse("workshops:proposal_create")
+        )
+
+        self.assertFalse(Workshop.objects.exists())
     # ---- pages
     def test_public_pages_render(self):
         self.make()
@@ -68,11 +87,11 @@ class PortalTests(TestCase):
 
     # ---- CRUD
     def test_create_update_delete(self):
-        self.client.login(username="alice", password="pw12345!x")
+        self.client.login(username="staff", password="pw12345!x")
         r = self.client.post(reverse("workshops:workshop_create"), workshop_data())
         self.assertEqual(r.status_code, 302)
         w = Workshop.objects.get()
-        self.assertEqual(w.created_by, self.alice)
+        self.assertEqual(w.created_by, self.staff)
         r = self.client.post(reverse("workshops:workshop_update", args=[w.pk]), workshop_data(title="Updated title"))
         self.assertEqual(r.status_code, 302)
         w.refresh_from_db()
@@ -97,7 +116,7 @@ class PortalTests(TestCase):
         self.assertFalse(Workshop.objects.exists())
 
     def test_workshop_validation(self):
-        self.client.login(username="alice", password="pw12345!x")
+        self.client.login(username="staff", password="pw12345!x")
         bad = [dict(seat_limit=0), dict(seat_limit=-5), dict(duration_minutes=0), dict(duration_minutes=999),
                dict(title=""), dict(session_date="not-a-date"), dict(session_date=future(-2))]
         for override in bad:

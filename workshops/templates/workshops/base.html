@@ -23,7 +23,9 @@
         <a href="{% url 'workshops:proposal_create' %}" {% if request.resolver_match.url_name == 'proposal_create' %}class="active"{% endif %}>Submit a Proposal</a>
         {% if user.is_authenticated %}
           <a href="{% url 'workshops:proposal_list' %}" {% if request.resolver_match.url_name == 'proposal_list' %}class="active"{% endif %}>My Proposals</a>
-          <a href="{% url 'workshops:workshop_create' %}">+ New Workshop</a>
+          {% if user.is_staff %}
+            <a href="{% url 'workshops:workshop_create' %}">+ New Workshop</a>
+          {% endif %}
           <a class="nav-user" href="{% url 'workshops:profile' %}">
             {% include 'workshops/partials/avatar.html' with person=user size='sm' %}
             <span>{{ user.username }}</span>

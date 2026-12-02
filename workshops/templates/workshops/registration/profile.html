@@ -14,11 +14,26 @@
 </section>
 
 <section class="section">
-  <div class="section-head"><h2>My workshops</h2><a class="link-arrow" href="{% url 'workshops:workshop_create' %}">+ New workshop</a></div>
+ <div class="section-head">
+  <h2>My workshops</h2>
+  {% if user.is_staff %}
+    <a class="link-arrow" href="{% url 'workshops:workshop_create' %}">+ New workshop</a>
+  {% endif %}
+</div>
   {% if my_workshops %}
     <div class="grid">{% for w in my_workshops %}{% include 'workshops/partials/workshop_card.html' %}{% endfor %}</div>
   {% else %}
-    <div class="empty"><h3>You have not created any workshops</h3><p>Workshops you create will show up here.</p><a class="btn btn-primary" href="{% url 'workshops:workshop_create' %}">Create a workshop</a></div>
+    <div class="empty">
+  {% if user.is_staff %}
+    <h3>You have not created any workshops</h3>
+    <p>You can publish an official workshop using the coordinator account.</p>
+    <a class="btn btn-primary" href="{% url 'workshops:workshop_create' %}">Create a workshop</a>
+  {% else %}
+    <h3>You have not created any workshops</h3>
+    <p>You can submit a workshop proposal for coordinator approval.</p>
+    <a class="btn btn-primary" href="{% url 'workshops:proposal_create' %}">Submit a proposal</a>
+  {% endif %}
+</div>
   {% endif %}
 </section>
 {% endblock %}

@@ -70,8 +70,16 @@ def workshop_detail(request, pk):
 
 
 # ---------------------------------------------------------------- workshop CRUD
+
 @app_login_required
 def workshop_create(request):
+    if not request.user.is_staff:
+        messages.error(
+            request,
+            "Only department coordinators can create official workshops. Please submit a proposal for review."
+        )
+        return redirect("workshops:proposal_create")
+
     form = WorkshopForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         workshop = form.save(commit=False)
